@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Consultorio dental</title>
+<meta name="description" content="Consultorio dental. Agenda tu cita por WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7fafc;
+    --card: #ffffff;
+    --ink: #0f2537;
+    --muted: #5b6b7c;
+    --blue: #0C447C;
+    --teal: #1D9E75;
+    --teal-soft: #e6f5ef;
+    --blue-soft: #e8f0f9;
+    --line: #e3e9f0;
+    --radius: 18px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; overflow-x:hidden; }
+  h1,h2,h3 { font-family:'Sora',sans-serif; line-height:1.15; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 22px; }
+  section { padding:80px 0; }
+  .kicker { color:var(--teal); font-weight:700; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+
+  nav { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .nav-inner { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .brand { font-family:'Sora'; font-weight:800; font-size:22px; color:var(--blue); }
+  .brand span { color:var(--teal); }
+  .nav-links { display:flex; gap:26px; align-items:center; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:14.5px; font-weight:600; }
+  .nav-links a:hover { color:var(--ink); }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--teal); color:#fff; font-weight:700; font-size:15px; padding:13px 26px; border-radius:999px; text-decoration:none; transition:transform .15s, background .2s; border:none; cursor:pointer; box-shadow:0 6px 18px rgba(29,158,117,.28); }
+  .btn:hover { background:#178a65; transform:translateY(-2px); }
+  .btn-ghost { background:#fff; color:var(--blue); border:1.5px solid var(--line); box-shadow:none; }
+  .btn-ghost:hover { background:var(--blue-soft); }
+  @media (max-width:720px){ .nav-links a:not(.btn){ display:none; } }
+
+  .hero { background:
+      radial-gradient(800px 400px at 85% 10%, var(--teal-soft), transparent 60%),
+      radial-gradient(700px 400px at 10% 90%, var(--blue-soft), transparent 55%),
+      #fff;
+    padding:90px 0 84px; border-bottom:1px solid var(--line); }
+  .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:50px; align-items:center; }
+  @media (max-width:860px){ .hero-grid { grid-template-columns:1fr; } }
+  .hero h1 { font-size:clamp(38px,5.6vw,58px); font-weight:800; color:var(--ink); margin:14px 0 18px; }
+  .hero h1 .tz { color:var(--teal); }
+  .hero p { color:var(--muted); font-size:18px; max-width:520px; margin-bottom:30px; }
+  .hero-cta { display:flex; gap:14px; flex-wrap:wrap; }
+  .badges { display:flex; gap:30px; margin-top:44px; flex-wrap:wrap; }
+  .badge b { font-family:'Sora'; font-size:28px; color:var(--blue); display:block; line-height:1; }
+  .badge span { color:var(--muted); font-size:13px; }
+  .hero-card { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:30px; box-shadow:0 24px 60px rgba(12,68,124,.10); }
+  .hero-card .hc-head { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .hc-ava { width:52px; height:52px; border-radius:99px; background:linear-gradient(135deg,var(--blue),var(--teal)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-family:'Sora'; font-size:20px; }
+  .hero-card .hc-head b { display:block; font-size:16px; }
+  .hero-card .hc-head span { color:var(--muted); font-size:13px; }
+  .hc-row { display:flex; justify-content:space-between; padding:13px 0; border-bottom:1px dashed var(--line); font-size:14.5px; }
+  .hc-row:last-of-type { border-bottom:none; }
+  .hc-row .ok { color:var(--teal); font-weight:700; }
+
+  .sec-head { text-align:center; margin-bottom:46px; }
+  .sec-head h2 { font-size:clamp(30px,4.6vw,42px); font-weight:800; margin-top:10px; }
+  .grid { display:grid; gap:18px; }
+  .services { grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; transition:transform .2s, box-shadow .2s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(12,68,124,.09); }
+  .svc-ico { width:48px; height:48px; border-radius:14px; background:var(--teal-soft); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:14px; }
+  .svc-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .svc-top h3 { font-size:19px; font-weight:700; }
+  .price { color:var(--teal); font-family:'Sora'; font-weight:800; font-size:18px; white-space:nowrap; }
+  .card p { color:var(--muted); font-size:14.5px; margin-top:8px; }
+
+  .reviews { grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .stars { color:#f5b942; letter-spacing:2px; font-size:15px; }
+  .review p { color:var(--ink); font-size:15px; margin:12px 0; }
+  .review .who { color:var(--muted); font-size:13px; font-weight:600; }
+
+  .loc-grid { display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:stretch; }
+  @media (max-width:800px){ .loc-grid { grid-template-columns:1fr; } }
+  .loc-info { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:32px; }
+  .loc-row { display:flex; gap:14px; padding:13px 0; border-bottom:1px solid var(--line); }
+  .loc-row:last-child { border-bottom:none; }
+  .loc-row .ic { font-size:20px; }
+  .loc-row b { display:block; font-size:15px; }
+  .loc-row span { color:var(--muted); font-size:14px; }
+  .map { min-height:320px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); }
+  .map iframe { width:100%; height:100%; border:0; }
+
+  .band { background:linear-gradient(120deg,var(--blue),var(--teal)); color:#fff; text-align:center; }
+  .band h2 { font-size:clamp(30px,5vw,46px); font-weight:800; }
+  .band p { opacity:.9; font-weight:500; margin:12px 0 28px; }
+  .band .btn { background:#fff; color:var(--blue); box-shadow:none; }
+
+  footer { background:#fff; border-top:1px solid var(--line); padding:42px 0 26px; }
+  .foot { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center; }
+  .foot a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:14px; }
+  .foot a:hover { color:var(--teal); }
+  .made { color:#9aa8b6; font-size:12.5px; margin-top:20px; text-align:center; }
+  .made a { color:var(--teal); text-decoration:none; font-weight:600; }
+
+  .wa { position:fixed; right:20px; bottom:20px; z-index:60; background:#25D366; color:#fff; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.25); text-decoration:none; transition:transform .15s; }
+  .wa:hover { transform:scale(1.08); }
+  .wa svg { width:32px; height:32px; fill:#fff; }
+
+  .demo-tag { position:fixed; left:14px; bottom:14px; z-index:60; background:rgba(15,37,55,.85); color:#fff; font-size:12px; padding:8px 14px; border-radius:99px; }
+  .demo-tag b { color:#7be3b8; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand" id="brandNav"></div>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a class="btn" id="navCta" href="#">Agendar cita</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker" id="heroKicker"></div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+      <div class="hero-cta">
+        <a class="btn" id="heroCta" href="#"></a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="badges" id="heroBadges"></div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-head">
+        <div class="hc-ava" id="hcAva"></div>
+        <div><b id="hcNombre"></b><span id="hcSub"></span></div>
+      </div>
+      <div class="hc-row"><span>📅 Citas por WhatsApp</span><span class="ok">✓ Al instante</span></div>
+      <div class="hc-row"><span>🕑 Horarios flexibles</span><span class="ok">✓</span></div>
+      <div class="hc-row"><span>💳 Efectivo y tarjeta</span><span class="ok">✓</span></div>
+      <div class="hc-row"><span>🦷 Valoración inicial</span><span class="ok" id="hcValoracion"></span></div>
+      <div style="margin-top:20px;"><a class="btn" id="hcCta" href="#" style="width:100%; justify-content:center;">Agendar por WhatsApp</a></div>
+    </div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Servicios</div>
+      <h2>Cuidamos tu sonrisa</h2>
+    </div>
+    <div class="grid services" id="servicesGrid"></div>
+    <p style="text-align:center; color:var(--muted); font-size:13px; margin-top:18px;">* Precios de referencia. La valoración define tu plan de tratamiento exacto.</p>
+  </div>
+</section>
+
+<section id="opiniones" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Opiniones</div>
+      <h2>Pacientes que nos recomiendan</h2>
+    </div>
+    <div class="grid reviews" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Visítanos</div>
+      <h2>¿Dónde estamos?</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-info">
+        <div class="loc-row"><div class="ic">📍</div><div><b>Zona</b><span id="locAddr"></span></div></div>
+        <div class="loc-row"><div class="ic">🕑</div><div><b>Horario</b><span id="locHours"></span></div></div>
+        <div class="loc-row"><div class="ic">📱</div><div><b>WhatsApp</b><span id="locPhone"></span></div></div>
+        <div class="loc-row"><div class="ic">📷</div><div><b>Instagram</b><span id="locIg"></span></div></div>
+        <div style="margin-top:20px;"><a class="btn" id="locCta" href="#">Agendar por WhatsApp</a></div>
+      </div>
+      <div class="map" id="mapBox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>¿Listo para tu cita?</h2>
+    <p>Agenda en menos de un minuto por WhatsApp. Sin llamadas, sin esperas.</p>
+    <a class="btn" id="bandCta" href="#">Agendar mi cita</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand" id="brandFoot"></div>
+      <div>
+        <a href="#servicios">Servicios</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a id="footIg" href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="made">Sitio de muestra hecho por <a href="https://nuludental.com" target="_blank" rel="noopener">Nulu</a> · Así se vería tu página profesional</div>
+  </div>
+</footer>
+
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg>
+</a>
+
+<div class="demo-tag">✨ Muestra gratuita de <b>Nulu</b> — tu página real se personaliza a tu gusto</div>
+
+<script>
+const CONFIG = {
+  "negocio": "Clínica Dental RV",
+  "marca2": "RV",
+  "doctor": "Clínica Dental RV",
+  "especialidad": "Odontología integral · Niños y adultos",
+  "whatsapp": "523325549775",
+  "telefonoVisible": "33 2554 9775",
+  "mensajeWA": "Hola, quiero agendar una cita en Clínica Dental RV",
+  "heroKicker": "Odontología integral en Guadalajara",
+  "heroTitle": "Toda tu familia,",
+  "heroTitleGold": "una sola clínica",
+  "heroSub": "Atendemos niños y adultos con citas previas y trato cercano. Agenda por WhatsApp hoy mismo.",
+  "valoracion": "✓ Sin costo",
+  "badges": [
+    {
+      "n": "👨‍👩‍👧",
+      "t": "atención familiar"
+    },
+    {
+      "n": "5★",
+      "t": "pacientes satisfechos"
+    },
+    {
+      "n": "1 min",
+      "t": "para agendar tu cita"
+    }
+  ],
+  "servicios": [
+    {
+      "icono": "🦷",
+      "nombre": "Limpieza dental",
+      "precio": "desde $500",
+      "desc": "Para niños y adultos. Previene caries y sarro."
+    },
+    {
+      "icono": "🧒",
+      "nombre": "Odontopediatría",
+      "precio": "desde $400",
+      "desc": "Atención especial y paciente para los peques."
+    },
+    {
+      "icono": "✨",
+      "nombre": "Resinas estéticas",
+      "precio": "desde $700",
+      "desc": "Restauraciones estéticas del color del diente."
+    },
+    {
+      "icono": "🪥",
+      "nombre": "Valoración general",
+      "precio": "Gratis",
+      "desc": "Revisión completa con plan de tratamiento."
+    },
+    {
+      "icono": "😁",
+      "nombre": "Blanqueamiento",
+      "precio": "desde $2,500",
+      "desc": "Sonrisa más blanca en una sola sesión."
+    },
+    {
+      "icono": "👑",
+      "nombre": "Coronas y prótesis",
+      "precio": "cotización",
+      "desc": "Soluciones duraderas para tu sonrisa."
+    }
+  ],
+  "resenas": [
+    {
+      "texto": "Llevé a mis dos hijos y los trataron increíble. Muy pacientes con los niños.",
+      "autor": "Ana P."
+    },
+    {
+      "texto": "Instalaciones limpias y atención puntual. Agendar por WhatsApp es rapidísimo.",
+      "autor": "Jorge M."
+    },
+    {
+      "texto": "Precios justos y me explicaron todo antes de empezar. Muy recomendada.",
+      "autor": "Sofía L."
+    }
+  ],
+  "zona": "Guadalajara / Zona Metropolitana",
+  "horario": "Lun a Vie 10:00–19:00 · Sáb 10:00–14:00",
+  "instagram": "clinicadentalrv",
+  "mapa": "Guadalajara, Jalisco"
+};
+
+const waLink = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensajeWA);
+const $ = (id) => document.getElementById(id);
+const brandHTML = CONFIG.marca2 && CONFIG.negocio.includes(CONFIG.marca2)
+  ? CONFIG.negocio.replace(CONFIG.marca2, '<span>' + CONFIG.marca2 + '</span>')
+  : CONFIG.negocio;
+
+$("brandNav").innerHTML = brandHTML;
+$("brandFoot").innerHTML = brandHTML;
+["navCta","heroCta","hcCta","locCta","bandCta","waFloat"].forEach(id => { $(id).href = waLink; });
+$("heroKicker").textContent = CONFIG.heroKicker;
+$("heroTitle").innerHTML = CONFIG.heroTitle + ' <span class="tz">' + CONFIG.heroTitleGold + '</span>';
+$("heroSub").textContent = CONFIG.heroSub;
+$("heroCta").textContent = "Agendar mi cita";
+$("hcAva").textContent = CONFIG.negocio.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,'').slice(0,1).toUpperCase() || "N";
+$("hcNombre").textContent = CONFIG.doctor || CONFIG.negocio;
+$("hcSub").textContent = CONFIG.especialidad;
+$("hcValoracion").textContent = CONFIG.valoracion;
+
+$("heroBadges").innerHTML = CONFIG.badges.map(b =>
+  '<div class="badge"><b>'+b.n+'</b><span>'+b.t+'</span></div>').join('');
+
+$("servicesGrid").innerHTML = CONFIG.servicios.map(s =>
+  '<div class="card"><div class="svc-ico">'+s.icono+'</div><div class="svc-top"><h3>'+s.nombre+'</h3><div class="price">'+s.precio+'</div></div><p>'+s.desc+'</p></div>').join('');
+
+$("reviewsGrid").innerHTML = CONFIG.resenas.map(r =>
+  '<div class="card review"><div class="stars">★★★★★</div><p>“'+r.texto+'”</p><div class="who">'+r.autor+'</div></div>').join('');
+
+$("locAddr").textContent = CONFIG.zona;
+$("locHours").textContent = CONFIG.horario;
+$("locPhone").textContent = CONFIG.telefonoVisible;
+$("locIg").textContent = "@" + CONFIG.instagram;
+$("footIg").href = "https://instagram.com/" + CONFIG.instagram;
+$("mapBox").innerHTML = '<iframe loading="lazy" src="https://www.google.com/maps?q=' + encodeURIComponent(CONFIG.mapa) + '&output=embed"></iframe>';
+document.title = CONFIG.negocio + " — Agenda tu cita";
+</script>
+</body>
+</html>
