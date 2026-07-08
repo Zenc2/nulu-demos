@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nulu - Webs y automatizaciones para negocios locales</title>
+  <meta name="description" content="Nulu crea páginas web profesionales, demos digitales y automatizaciones simples para negocios locales.">
+  <meta property="og:title" content="Nulu">
+  <meta property="og:description" content="Páginas web, demos y automatizaciones simples para negocios locales.">
+  <meta property="og:image" content="https://zenc2.github.io/nulu-demos/nulu/assets/nulu-cover-web.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #101820;
+      --muted: #516171;
+      --line: #dfe7ee;
+      --paper: #f7faf9;
+      --white: #ffffff;
+      --blue: #0c447c;
+      --green: #14976f;
+      --green-dark: #0d7053;
+      --shadow: 0 18px 45px rgba(16, 24, 32, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: 0;
+      line-height: 1.06;
+    }
+    p { margin: 0; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      z-index: 10;
+      width: min(1120px, calc(100% - 28px));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      padding: 10px 12px 10px 18px;
+      border: 1px solid rgba(255,255,255,.54);
+      border-radius: 8px;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 26px rgba(16,24,32,.1);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--blue); text-decoration: none; }
+    .mark { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: var(--ink); color: white; font-family: "Fraunces"; font-weight: 700; }
+    .brand span:last-child { color: var(--green); }
+    .links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; color: #203244; }
+    .links a { text-decoration: none; }
+    .links a:hover { color: var(--green-dark); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 26px rgba(20,151,111,.25);
+    }
+    .btn:hover { background: var(--green-dark); }
+    .btn.secondary { background: rgba(255,255,255,.92); color: var(--ink); border-color: var(--line); box-shadow: none; }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      padding: 112px 0 54px;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(16,24,32,.9) 0%, rgba(16,24,32,.72) 42%, rgba(16,24,32,.18) 100%),
+        url("assets/nulu-cover-web.jpg") center/cover no-repeat;
+    }
+    .hero-inner { max-width: 700px; }
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 8px;
+      background: rgba(255,255,255,.1);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+    }
+    h1 { font-size: clamp(42px, 7vw, 76px); max-width: 760px; }
+    .hero p { max-width: 610px; margin-top: 18px; color: rgba(255,255,255,.86); font-size: clamp(17px, 2vw, 21px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .proof { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; color: rgba(255,255,255,.84); font-size: 13px; font-weight: 700; }
+    .proof span { border-left: 2px solid var(--green); padding-left: 10px; }
+
+    section { padding: 76px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 46px); max-width: 680px; }
+    .section-head p { max-width: 410px; color: var(--muted); }
+
+    .grid { display: grid; gap: 16px; }
+    .services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      padding: 22px;
+      box-shadow: 0 10px 24px rgba(16,24,32,.06);
+    }
+    .card h3 { font-size: 22px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 14.5px; }
+    .number { width: 34px; height: 34px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 8px; color: white; background: var(--blue); font-weight: 800; }
+
+    .work { background: #fff; border-block: 1px solid var(--line); }
+    .demo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .demo {
+      min-height: 250px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #eef4fb;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .demo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16,24,32,0) 15%, rgba(16,24,32,.82) 100%);
+      z-index: 1;
+    }
+    .demo iframe {
+      width: 150%;
+      height: 150%;
+      border: 0;
+      transform: scale(.67);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .demo-info { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 18px; color: white; }
+    .demo-info b { display: block; font-family: "Fraunces"; font-size: 22px; margin-bottom: 4px; }
+    .demo-info span { color: rgba(255,255,255,.78); font-size: 13px; }
+
+    .process { grid-template-columns: 1.1fr .9fr; align-items: start; }
+    .steps { display: grid; gap: 12px; }
+    .step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    .step .number { margin: 0; background: var(--green); }
+    .step b { display: block; margin-bottom: 4px; }
+    .step span { color: var(--muted); font-size: 14px; }
+
+    .price {
+      border-radius: 8px;
+      padding: 28px;
+      background: var(--ink);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    .price small { color: rgba(255,255,255,.64); font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; }
+    .price strong { display: block; margin: 10px 0 6px; font-family: "Fraunces"; font-size: 48px; }
+    .price p { color: rgba(255,255,255,.78); }
+    .price ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .price li { padding-left: 18px; position: relative; color: rgba(255,255,255,.88); }
+    .price li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+    .cta {
+      padding: 70px 0;
+      color: white;
+      background: var(--blue);
+    }
+    .cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .cta h2 { font-size: clamp(30px, 4.4vw, 52px); max-width: 680px; }
+    .cta p { color: rgba(255,255,255,.78); margin-top: 12px; max-width: 560px; }
+
+    footer { padding: 28px 0; color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 920px) {
+      .links a:not(.btn) { display: none; }
+      .services, .demo-grid, .process { grid-template-columns: 1fr; }
+      .section-head, .cta .wrap { align-items: start; flex-direction: column; }
+      .hero { min-height: 88vh; background-position: 62% center; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .nav {
+        top: 10px;
+        width: calc(100% - 20px);
+        min-height: 58px;
+        padding: 8px 8px 8px 12px;
+      }
+      .brand { gap: 8px; }
+      .mark { width: 32px; height: 32px; }
+      .links { gap: 8px; }
+      .links .btn {
+        min-height: 44px;
+        padding: 0 14px;
+        font-size: 14px;
+      }
+      .hero {
+        min-height: auto;
+        padding: 190px 0 48px;
+        background:
+          linear-gradient(90deg, rgba(16,24,32,.96) 0%, rgba(16,24,32,.9) 58%, rgba(16,24,32,.56) 100%),
+          url("assets/nulu-cover-web.jpg") 76% center/cover no-repeat;
+      }
+      .hero-inner { max-width: 100%; }
+      .eyebrow {
+        max-width: 100%;
+        font-size: 11px;
+        letter-spacing: 1px;
+      }
+      h1 {
+        max-width: 100%;
+        font-size: 38px;
+        line-height: 1.08;
+      }
+      .hero p {
+        max-width: 100%;
+        font-size: 16px;
+      }
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-actions .btn {
+        min-width: 0;
+        padding: 0 12px;
+        font-size: 14px;
+      }
+      .proof {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        font-size: 12px;
+      }
+      section { padding: 56px 0; }
+      .price { padding: 22px; }
+      .price strong { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#inicio" aria-label="Nulu">
+      <span class="mark">N</span>
+      <span>Nu<span>lu</span></span>
+    </a>
+    <div class="links">
+      <a href="#servicios">Servicios</a>
+      <a href="#demos">Demos</a>
+      <a href="#proceso">Proceso</a>
+      <a class="btn" href="https://wa.me/523312493199?text=Hola%20Nulu%2C%20quiero%20una%20web%20para%20mi%20negocio">WhatsApp</a>
+    </div>
+  </nav>
+
+  <main id="inicio">
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-inner">
+          <span class="eyebrow">Estudio digital en Guadalajara</span>
+          <h1>Tu negocio merece una web de otro nivel.</h1>
+          <p>Creamos páginas web, demos digitales y automatizaciones simples para negocios locales que quieren verse profesionales y recibir clientes por WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://wa.me/523312493199?text=WEB">Pedir una muestra</a>
+            <a class="btn secondary" href="#demos">Ver demos reales</a>
+          </div>
+          <div class="proof">
+            <span>Web publicada</span>
+            <span>WhatsApp conectado</span>
+            <span>Link y QR incluidos</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="servicios">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Soluciones simples para que tu negocio se vea serio en internet.</h2>
+          <p>No vendemos solo diseño. Te dejamos una presencia digital lista para compartir, publicar y usar con clientes reales.</p>
+        </div>
+        <div class="grid services">
+          <article class="card"><div class="number">1</div><h3>Páginas web</h3><p>Landing profesional con servicios, mapa, fotos, WhatsApp y textos claros.</p></article>
+          <article class="card"><div class="number">2</div><h3>Demos de venta</h3><p>Muestras personalizadas para que el cliente vea su web antes de pagar.</p></article>
+          <article class="card"><div class="number">3</div><h3>Automatización</h3><p>Procesos simples para ahorrar tiempo: mensajes, formularios, seguimiento y orden.</p></article>
+          <article class="card"><div class="number">4</div><h3>Apps sencillas</h3><p>Herramientas internas para ordenar clientes, citas, archivos o información.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="demos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Demos reales, publicados y funcionando.</h2>
+          <p>Usamos muestras vivas porque ayudan a decidir rápido. El cliente ve el resultado, pide cambios y avanza con menos riesgo.</p>
+        </div>
+        <div class="grid demo-grid">
+          <a class="demo" href="../molardent/" target="_blank" rel="noopener"><iframe src="../molardent/" title="Demo MolarDent"></iframe><div class="demo-info"><b>MolarDent</b><span>Demo dental publicado</span></div></a>
+          <a class="demo" href="../clinicadentalrv/" target="_blank" rel="noopener"><iframe src="../clinicadentalrv/" title="Demo Clínica Dental RV"></iframe><div class="demo-info"><b>Dental RV</b><span>Demo dental publicado</span></div></a>
+          <a class="demo" href="../angelchavezdental/" target="_blank" rel="noopener"><iframe src="../angelchavezdental/" title="Demo Ángel Chávez"></iframe><div class="demo-info"><b>Dental Studio</b><span>Demo dental publicado</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso">
+      <div class="wrap grid process">
+        <div>
+          <div class="section-head">
+            <h2>Así trabajamos.</h2>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="number">1</div><p><b>Armamos una muestra.</b><span>Con el nombre, giro, WhatsApp, zona y servicios del negocio.</span></p></div>
+            <div class="step"><div class="number">2</div><p><b>El cliente la revisa.</b><span>Puede pedir cambios de textos, fotos, servicios, precios o tono.</span></p></div>
+            <div class="step"><div class="number">3</div><p><b>Publicamos la versión final.</b><span>Queda lista con link, WhatsApp, mapa y QR para compartir.</span></p></div>
+          </div>
+        </div>
+        <aside class="price">
+          <small>Oferta de lanzamiento</small>
+          <strong>$1,499 MXN</strong>
+          <p>Pago único para una web básica profesional. Se aparta con 50% y el resto al publicar.</p>
+          <ul>
+            <li>Página publicada</li>
+            <li>Botón directo a WhatsApp</li>
+            <li>Mapa, servicios y textos</li>
+            <li>Link y QR incluidos</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div>
+          <h2>¿Quieres ver cómo se vería tu negocio?</h2>
+          <p>Mándanos el nombre de tu negocio, giro y WhatsApp. Te decimos qué muestra podemos preparar.</p>
+        </div>
+        <a class="btn secondary" href="https://wa.me/523312493199?text=Hola%20Nulu%2C%20quiero%20una%20muestra%20gratis%20para%20mi%20negocio">Escribir a Nulu</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Nulu - Guadalajara, Jalisco</span>
+      <span>Páginas web, apps sencillas y automatizaciones para negocios locales.</span>
+    </div>
+  </footer>
+</body>
+</html>
