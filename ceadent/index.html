@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Consultorio dental</title>
+<meta name="description" content="Consultorio dental. Agenda tu cita por WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink:#0d2233; --muted:#42566a; --blue:#0C447C; --teal:#1D9E75;
+    --ease:cubic-bezier(0.175,0.885,0.32,2.2);
+    --glass:rgba(255,255,255,0.55);
+    --glass-strong:rgba(255,255,255,0.72);
+    --glass-border:rgba(255,255,255,0.65);
+    --glass-shadow:0 8px 30px rgba(12,68,124,.16), inset 1.5px 1.5px 1px rgba(255,255,255,.7), inset -1px -1px 1px rgba(255,255,255,.4);
+    --radius:22px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; color:var(--ink); line-height:1.6; overflow-x:hidden; position:relative; background:#eef4fb; }
+  h1,h2,h3 { font-family:'Fraunces',Georgia,serif; line-height:1.12; letter-spacing:0; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  section { padding:76px 0; position:relative; z-index:1; }
+  .kicker { color:var(--teal); font-weight:700; font-size:12.5px; letter-spacing:3px; text-transform:uppercase; }
+
+  /* ===== FONDO VIVO (blobs de marca) ===== */
+  .bg { position:fixed; inset:0; z-index:-1; overflow:hidden; background:linear-gradient(160deg,#eaf3fc 0%,#e9f7f1 50%,#eef4fb 100%); }
+  .blob { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; }
+  .b1 { width:52vw; height:52vw; background:#1D9E75; top:-14vw; left:-10vw; animation:float1 22s var(--ease) infinite alternate; }
+  .b2 { width:46vw; height:46vw; background:#0C447C; top:20vh; right:-12vw; animation:float2 26s var(--ease) infinite alternate; }
+  .b3 { width:40vw; height:40vw; background:#3fa4d9; bottom:-14vw; left:20vw; animation:float3 30s var(--ease) infinite alternate; }
+  @keyframes float1 { to { transform:translate(6vw,7vh) scale(1.12); } }
+  @keyframes float2 { to { transform:translate(-7vw,5vh) scale(1.08); } }
+  @keyframes float3 { to { transform:translate(5vw,-6vh) scale(1.15); } }
+  @media (prefers-reduced-motion:reduce){ .blob{ animation:none; } }
+
+  /* ===== VIDRIO ===== */
+  .glass {
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    backdrop-filter:blur(16px) saturate(160%);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--glass-shadow);
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .glass{ background:rgba(255,255,255,.9); }
+    .bg .blob{ opacity:.35; }
+  }
+
+  nav { position:sticky; top:14px; z-index:40; margin:14px auto 0; max-width:1080px; width:calc(100% - 32px); border-radius:999px; }
+  .nav-inner { display:flex; align-items:center; justify-content:space-between; height:60px; padding:0 10px 0 22px; }
+  .brand { font-family:'Fraunces'; font-weight:800; font-size:21px; color:var(--blue); }
+  .brand span { color:var(--teal); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; transition:color .2s; }
+  .nav-links a:hover { color:var(--ink); }
+  @media (max-width:720px){ .nav-links a:not(.btn){ display:none; } }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--teal); color:#fff; font-weight:700; font-size:15px; padding:13px 26px; border-radius:999px; text-decoration:none; border:none; cursor:pointer; box-shadow:0 8px 20px rgba(29,158,117,.35), inset 0 1px 0 rgba(255,255,255,.4); transition:transform .5s var(--ease), box-shadow .3s; }
+  .btn:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 14px 30px rgba(29,158,117,.45), inset 0 1px 0 rgba(255,255,255,.4); }
+  .btn-ghost { background:var(--glass-strong); color:var(--blue); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid var(--glass-border); box-shadow:var(--glass-shadow); }
+  .btn-ghost:hover { color:var(--ink); }
+
+  /* ===== HERO ===== */
+  .hero { padding:66px 0 70px; }
+  .hero-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:44px; align-items:center; }
+  @media (max-width:860px){ .hero-grid { grid-template-columns:1fr; } }
+  .hero h1 { font-size:clamp(36px,5.4vw,56px); font-weight:800; color:var(--ink); margin:14px 0 18px; }
+  .hero h1 .tz { color:var(--teal); }
+  .hero p { color:var(--muted); font-size:17.5px; max-width:520px; margin-bottom:28px; }
+  .hero-cta { display:flex; gap:12px; flex-wrap:wrap; }
+  .badges { display:flex; gap:28px; margin-top:40px; flex-wrap:wrap; }
+  .badge b { font-family:'Fraunces'; font-size:26px; color:var(--blue); display:block; line-height:1; }
+  .badge span { color:var(--muted); font-size:12.5px; }
+  .hero-card { border-radius:26px; padding:28px; }
+  .hc-head { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .hc-ava { width:52px; height:52px; border-radius:99px; background:linear-gradient(135deg,var(--blue),var(--teal)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-family:'Fraunces'; font-size:20px; box-shadow:inset 0 1px 0 rgba(255,255,255,.5); }
+  .hc-head b { display:block; font-size:16px; }
+  .hc-head span { color:var(--muted); font-size:12.5px; }
+  .hc-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid rgba(13,34,51,.08); font-size:14px; }
+  .hc-row:last-of-type { border-bottom:none; }
+  .hc-row .ok { color:var(--teal); font-weight:700; }
+
+  .sec-head { text-align:center; margin-bottom:44px; }
+  .sec-head h2 { font-size:clamp(28px,4.4vw,40px); font-weight:800; margin-top:10px; }
+  .grid { display:grid; gap:16px; }
+  .services { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  .card { border-radius:var(--radius); padding:24px; transition:transform .5s var(--ease), box-shadow .3s; }
+  .card:hover { transform:translateY(-5px) scale(1.015); }
+  .svc-ico { width:46px; height:46px; border-radius:13px; background:linear-gradient(135deg,rgba(29,158,117,.18),rgba(12,68,124,.14)); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .svc-ico svg { width:23px; height:23px; fill:none; stroke:var(--blue); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .why h3 { font-size:18px; font-weight:700; margin-bottom:6px; }
+  .why p { color:var(--muted); font-size:14px; }
+  .svc-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .svc-top h3 { font-size:18px; font-weight:700; }
+  .price { color:var(--teal); font-family:'Fraunces'; font-weight:800; font-size:17px; white-space:nowrap; }
+  .card p { color:var(--muted); font-size:14px; margin-top:6px; }
+  .note { text-align:center; color:var(--muted); font-size:12.5px; margin-top:16px; }
+
+  .reviews { grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); }
+  .stars { color:#f5b942; letter-spacing:2px; font-size:15px; }
+  .review p { color:var(--ink); font-size:14.5px; margin:10px 0; }
+  .review .who { color:var(--muted); font-size:12.5px; font-weight:600; }
+
+  .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch; }
+  @media (max-width:820px){ .story-grid{ grid-template-columns:1fr; } }
+  .story-card { border-radius:26px; padding:30px; min-height:100%; }
+  .story-card h3 { font-size:25px; margin-bottom:12px; }
+  .story-card p { color:var(--muted); font-size:15px; margin-bottom:16px; }
+  .checks { display:grid; gap:10px; list-style:none; }
+  .checks li { display:flex; gap:10px; align-items:flex-start; color:var(--ink); font-size:14.5px; }
+  .checks li:before { content:""; flex:0 0 9px; width:9px; height:9px; margin-top:8px; border-radius:99px; background:var(--teal); box-shadow:0 0 0 4px rgba(29,158,117,.12); }
+
+  .steps { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); counter-reset:step; }
+  .step { position:relative; padding-top:58px; }
+  .step:before { counter-increment:step; content:counter(step); position:absolute; top:22px; left:24px; width:34px; height:34px; border-radius:99px; display:flex; align-items:center; justify-content:center; background:var(--blue); color:#fff; font-weight:800; box-shadow:0 8px 18px rgba(12,68,124,.22); }
+  .step h3 { font-size:19px; margin-bottom:6px; }
+
+  .kit { grid-template-columns:1fr 1fr 1fr; }
+  @media (max-width:860px){ .kit{ grid-template-columns:1fr; } }
+  .kit .card h3 { font-size:19px; margin-bottom:8px; }
+  .kit-tag { display:inline-flex; align-items:center; color:var(--blue); background:rgba(12,68,124,.08); border:1px solid rgba(12,68,124,.12); border-radius:999px; padding:5px 10px; font-size:12px; font-weight:800; margin-bottom:12px; }
+
+  .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .faq-grid{ grid-template-columns:1fr; } }
+  .faq h3 { font-size:18px; margin-bottom:8px; }
+  .faq p { color:var(--muted); font-size:14px; }
+
+  .loc-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch; }
+  @media (max-width:800px){ .loc-grid { grid-template-columns:1fr; } }
+  .loc-info { border-radius:var(--radius); padding:30px; }
+  .loc-row { display:flex; gap:14px; padding:12px 0; border-bottom:1px solid rgba(13,34,51,.08); }
+  .loc-row:last-child { border-bottom:none; }
+  .loc-row .ic { font-size:20px; }
+  .loc-row b { display:block; font-size:15px; }
+  .loc-row span { color:var(--muted); font-size:14px; }
+  .map { min-height:320px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--glass-border); box-shadow:var(--glass-shadow); }
+  .map iframe { width:100%; height:100%; border:0; }
+
+  .band-wrap { padding:76px 0; }
+  .band { border-radius:30px; padding:56px 30px; text-align:center; background:linear-gradient(120deg,rgba(12,68,124,.92),rgba(29,158,117,.92)); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.35); box-shadow:0 20px 50px rgba(12,68,124,.3), inset 1.5px 1.5px 1px rgba(255,255,255,.4); color:#fff; }
+  .band h2 { font-size:clamp(28px,4.6vw,42px); font-weight:800; }
+  .band p { opacity:.92; font-weight:500; margin:12px 0 26px; }
+  .band .btn { background:#fff; color:var(--blue); box-shadow:0 8px 20px rgba(0,0,0,.15); }
+
+  footer { padding:40px 0 26px; position:relative; z-index:1; }
+  .foot-glass { border-radius:24px; padding:26px 30px; }
+  .foot { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:center; }
+  .foot a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:13.5px; }
+  .foot a:hover { color:var(--teal); }
+  .made { color:var(--muted); font-size:12px; margin-top:16px; text-align:center; }
+  .made a { color:var(--teal); text-decoration:none; font-weight:600; }
+
+  .wa { position:fixed; right:18px; bottom:18px; z-index:50; background:#25D366; color:#fff; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(37,211,102,.5), inset 0 1px 0 rgba(255,255,255,.4); text-decoration:none; transition:transform .5s var(--ease); }
+  .wa:hover { transform:scale(1.12) rotate(4deg); }
+  .wa svg { width:31px; height:31px; fill:#fff; }
+
+  .demo-tag { position:fixed; left:14px; bottom:16px; z-index:50; font-size:11.5px; padding:8px 14px; border-radius:999px; color:var(--ink); }
+  .demo-tag b { color:var(--teal); }
+  @media (max-width:640px){ .demo-tag{ display:none; } }
+</style>
+</head>
+<body>
+
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav class="glass">
+  <div class="nav-inner">
+    <div class="brand" id="brandNav"></div>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#opiniones">Por qué</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a class="btn" id="navCta" href="#">Agendar cita</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker" id="heroKicker"></div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+      <div class="hero-cta">
+        <a class="btn" id="heroCta" href="#"></a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="badges" id="heroBadges"></div>
+    </div>
+    <div class="hero-card glass">
+      <div class="hc-head">
+        <div class="hc-ava" id="hcAva"></div>
+        <div><b id="hcNombre"></b><span id="hcSub"></span></div>
+      </div>
+      <div class="hc-row"><span>📅 Agenda por WhatsApp</span><span class="ok">✓ Al instante</span></div>
+      <div class="hc-row"><span>🕑 Sin llamadas ni filas</span><span class="ok">✓</span></div>
+      <div class="hc-row"><span>📱 Desde tu celular</span><span class="ok">✓</span></div>
+      <div class="hc-row"><span>📍 Cómo llegar y horarios</span><span class="ok">✓</span></div>
+      <div style="margin-top:18px;"><a class="btn" id="hcCta" href="#" style="width:100%;">Agendar por WhatsApp</a></div>
+    </div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Servicios</div>
+      <h2>Cuidamos tu sonrisa</h2>
+    </div>
+    <div class="grid services" id="servicesGrid"></div>
+    <p class="note">* Precios de referencia. La valoración define tu plan de tratamiento exacto.</p>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Experiencia digital</div>
+      <h2>Una pagina pensada para convertir visitas en citas</h2>
+    </div>
+    <div class="story-grid">
+      <div class="story-card glass">
+        <h3>Para tus pacientes</h3>
+        <p>La pagina elimina friccion: muestra servicios, zona, horarios, mapa y un boton directo para escribir por WhatsApp.</p>
+        <ul class="checks">
+          <li>Boton de agenda visible desde celular.</li>
+          <li>Servicios explicados con lenguaje simple.</li>
+          <li>Mapa integrado para llegar sin preguntar.</li>
+          <li>Instagram y WhatsApp conectados en un solo lugar.</li>
+        </ul>
+      </div>
+      <div class="story-card glass">
+        <h3>Para tu consultorio</h3>
+        <p>La web funciona como recepcion digital: da confianza antes de la primera cita y reduce mensajes repetidos.</p>
+        <ul class="checks">
+          <li>Se puede compartir por WhatsApp, Instagram o codigo QR.</li>
+          <li>Los textos se ajustan a tu tono y tus servicios reales.</li>
+          <li>La version final se publica con dominio o link propio.</li>
+          <li>Si algo cambia, se puede actualizar sin rehacer todo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Como funciona</div>
+      <h2>De la duda a la cita, en cuatro pasos</h2>
+    </div>
+    <div class="grid steps">
+      <div class="card glass step">
+        <h3>El paciente te encuentra</h3>
+        <p>Abre tu pagina desde Google, Instagram, WhatsApp o un codigo QR en tu consultorio.</p>
+      </div>
+      <div class="card glass step">
+        <h3>Entiende tus servicios</h3>
+        <p>Ve que haces, donde estas, como agendas y que tipo de atencion puede esperar.</p>
+      </div>
+      <div class="card glass step">
+        <h3>Escribe por WhatsApp</h3>
+        <p>El boton abre una conversacion con mensaje prellenado para pedir cita sin perder tiempo.</p>
+      </div>
+      <div class="card glass step">
+        <h3>Tu equipo confirma</h3>
+        <p>Tu consultorio responde, confirma horario y resuelve dudas directamente con el paciente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Kit digital incluido</div>
+      <h2>No es solo diseno: queda listo para usarse</h2>
+    </div>
+    <div class="grid kit">
+      <div class="card glass">
+        <div class="kit-tag">Publicacion</div>
+        <h3>Pagina en linea</h3>
+        <p>Te entregamos el sitio publicado, responsive y listo para compartir con pacientes.</p>
+      </div>
+      <div class="card glass">
+        <div class="kit-tag">Conversion</div>
+        <h3>WhatsApp conectado</h3>
+        <p>Botones directos a tu numero con mensajes claros para agendar o pedir informacion.</p>
+      </div>
+      <div class="card glass">
+        <div class="kit-tag">Material</div>
+        <h3>Link y QR</h3>
+        <p>Recibes tu link y un codigo QR para ponerlo en recepcion, tarjetas o redes sociales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="opiniones">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Por qué elegirnos</div>
+      <h2>La diferencia se nota en el trato</h2>
+    </div>
+    <div class="grid reviews" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Preguntas frecuentes</div>
+      <h2>Antes de agendar</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="card glass faq"><h3>¿Puedo pedir costos por WhatsApp?</h3><p>Si. Envia un mensaje y el consultorio te orienta segun el servicio que necesitas.</p></div>
+      <div class="card glass faq"><h3>¿Necesito llamar?</h3><p>No. Puedes iniciar por WhatsApp y confirmar la informacion basica desde tu celular.</p></div>
+      <div class="card glass faq"><h3>¿La ubicacion esta incluida?</h3><p>Si. La pagina incluye zona, mapa e informacion de contacto para llegar con facilidad.</p></div>
+      <div class="card glass faq"><h3>¿Esta pagina es la version final?</h3><p>Esta es una muestra. La version final se ajusta con fotos, precios, horarios y textos reales del consultorio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Visítanos</div>
+      <h2>¿Dónde estamos?</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-info glass">
+        <div class="loc-row"><div class="ic">📍</div><div><b>Zona</b><span id="locAddr"></span></div></div>
+        <div class="loc-row"><div class="ic">🕑</div><div><b>Horario</b><span id="locHours"></span></div></div>
+        <div class="loc-row"><div class="ic">📱</div><div><b>WhatsApp</b><span id="locPhone"></span></div></div>
+        <div class="loc-row"><div class="ic">📷</div><div><b>Instagram</b><span id="locIg"></span></div></div>
+        <div style="margin-top:18px;"><a class="btn" id="locCta" href="#">Agendar por WhatsApp</a></div>
+      </div>
+      <div class="map" id="mapBox"></div>
+    </div>
+  </div>
+</section>
+
+<div class="band-wrap"><div class="wrap"><div class="band">
+  <h2>¿Listo para tu cita?</h2>
+  <p>Agenda en menos de un minuto por WhatsApp. Sin llamadas, sin esperas.</p>
+  <a class="btn" id="bandCta" href="#">Agendar mi cita</a>
+</div></div></div>
+
+<footer>
+  <div class="wrap"><div class="foot-glass glass">
+    <div class="foot">
+      <div class="brand" id="brandFoot"></div>
+      <div>
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a id="footIg" href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="made">Sitio de muestra hecho por <a href="https://nuludental.com" target="_blank" rel="noopener">Nulu</a> · Así se vería tu página profesional</div>
+  </div></div>
+</footer>
+
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg>
+</a>
+
+<div class="demo-tag glass">✨ Muestra gratuita de <b>Nulu</b> — tu página real se personaliza a tu gusto</div>
+
+<script>
+const CONFIG = {
+  "negocio": "Ceadent",
+  "marca2": "dent",
+  "doctor": "Ceadent",
+  "especialidad": "Atencion dental en Tlaquepaque",
+  "whatsapp": "523320336919",
+  "telefonoVisible": "33 2033 6919",
+  "mensajeWA": "Hola, quiero agendar una cita en Ceadent",
+  "heroKicker": "Clinica dental en Tlaquepaque",
+  "heroTitle": "Tu cita dental,",
+  "heroTitleGold": "mas facil",
+  "heroSub": "Servicios claros, ubicacion y WhatsApp directo para que nuevos pacientes puedan agendar.",
+  "badges": [
+    {
+      "n": "24/7",
+      "t": "tu web siempre abierta"
+    },
+    {
+      "n": "1 min",
+      "t": "agendar por WhatsApp"
+    },
+    {
+      "n": "0",
+      "t": "filas y llamadas"
+    }
+  ],
+  "servicios": [
+    {
+      "nombre": "Valoracion dental",
+      "precio": "consultalo",
+      "desc": "Conoce opciones de tratamiento antes de decidir."
+    },
+    {
+      "nombre": "Limpieza",
+      "precio": "desde $500",
+      "desc": "Cuidado preventivo para ninos y adultos."
+    },
+    {
+      "nombre": "Resinas",
+      "precio": "desde $700",
+      "desc": "Reparaciones con apariencia natural."
+    },
+    {
+      "nombre": "Ortodoncia",
+      "precio": "cotizacion",
+      "desc": "Opciones para alinear y mejorar tu sonrisa."
+    },
+    {
+      "nombre": "Blanqueamiento",
+      "precio": "desde $2,500",
+      "desc": "Tratamiento estetico para una sonrisa mas clara."
+    },
+    {
+      "nombre": "Extracciones",
+      "precio": "desde $800",
+      "desc": "Procedimientos con orientacion y seguimiento."
+    }
+  ],
+  "porque": [
+    {
+      "titulo": "Contacto inmediato",
+      "texto": "WhatsApp visible para resolver dudas y agendar."
+    },
+    {
+      "titulo": "Servicios ordenados",
+      "texto": "El paciente entiende rapidamente que puede pedir."
+    },
+    {
+      "titulo": "Diseno profesional",
+      "texto": "La primera impresion ayuda a generar confianza."
+    },
+    {
+      "titulo": "Link para redes",
+      "texto": "Ideal para biografia de Instagram y mensajes."
+    }
+  ],
+  "zona": "Tlaquepaque, Jalisco",
+  "horario": "Con cita previa - escribenos y te confirmamos",
+  "instagram": "ceadentgdl",
+  "mapa": "Ceadent, Tlaquepaque, Jalisco"
+};
+
+const waLink = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensajeWA);
+const $ = (id) => document.getElementById(id);
+const brandHTML = CONFIG.marca2 && CONFIG.negocio.includes(CONFIG.marca2)
+  ? CONFIG.negocio.replace(CONFIG.marca2, '<span>' + CONFIG.marca2 + '</span>')
+  : CONFIG.negocio;
+
+$("brandNav").innerHTML = brandHTML;
+$("brandFoot").innerHTML = brandHTML;
+["navCta","heroCta","hcCta","locCta","bandCta","waFloat"].forEach(id => { $(id).href = waLink; });
+$("heroKicker").textContent = CONFIG.heroKicker;
+$("heroTitle").innerHTML = CONFIG.heroTitle + ' <span class="tz">' + CONFIG.heroTitleGold + '</span>';
+$("heroSub").textContent = CONFIG.heroSub;
+$("heroCta").textContent = "Agendar mi cita";
+$("hcAva").textContent = CONFIG.negocio.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,'').slice(0,1).toUpperCase() || "N";
+$("hcNombre").textContent = CONFIG.doctor || CONFIG.negocio;
+$("hcSub").textContent = CONFIG.especialidad;
+
+$("heroBadges").innerHTML = CONFIG.badges.map(b =>
+  '<div class="badge"><b>'+b.n+'</b><span>'+b.t+'</span></div>').join('');
+
+const SVC_ICONS = [
+  '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.9L18.7 9.7 13.8 11.5 12 16.4 10.2 11.5 5.3 9.7 10.2 7.9z"/><path d="M18.6 14.6l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-3 7.2-7 8-4-.8-7-3.6-7-8V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 9.5h.01"/><path d="M15 9.5h.01"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-3.6 3.4-5.5 7.5-5.5s7.5 1.9 7.5 5.5"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6 2.6 2.6 6-6a4 4 0 0 0 5.4-5.4l-2.3 2.3-1.8-1.8z"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 9l3 12 3-12"/></svg>'
+];
+$("servicesGrid").innerHTML = CONFIG.servicios.map((s,i) =>
+  '<div class="card glass"><div class="svc-ico">'+SVC_ICONS[i % SVC_ICONS.length]+'</div><div class="svc-top"><h3>'+s.nombre+'</h3><div class="price">'+s.precio+'</div></div><p>'+s.desc+'</p></div>').join('');
+
+const WHY_ICONS = [
+  '<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9.3-9C1.4 8.4 3.2 5.5 6.3 5.5c2 0 3.2 1.3 3.2 1.3S10.7 5.5 12 5.5c3.1 0 4.9 2.9 3.3 5.5C19 15.4 12 20 12 20z"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7-7A2 2 0 0 1 3 12V4a1 1 0 0 1 1-1h8a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"/><circle cx="7.5" cy="7.5" r="1.1"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M12 3s6 6 6 10a6 6 0 0 1-12 0c0-4 6-10 6-10z"/></svg>'
+];
+$("reviewsGrid").innerHTML = CONFIG.porque.map((p,i) =>
+  '<div class="card glass why"><div class="svc-ico">'+WHY_ICONS[i % WHY_ICONS.length]+'</div><h3>'+p.titulo+'</h3><p>'+p.texto+'</p></div>').join('');
+
+$("locAddr").textContent = CONFIG.zona;
+$("locHours").textContent = CONFIG.horario;
+$("locPhone").textContent = CONFIG.telefonoVisible;
+$("locIg").textContent = "@" + CONFIG.instagram;
+$("footIg").href = "https://instagram.com/" + CONFIG.instagram;
+$("mapBox").innerHTML = '<iframe loading="lazy" src="https://www.google.com/maps?q=' + encodeURIComponent(CONFIG.mapa) + '&output=embed"></iframe>';
+document.title = CONFIG.negocio + " — Agenda tu cita";
+</script>
+</body>
+</html>
